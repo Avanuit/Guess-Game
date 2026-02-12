@@ -1,9 +1,22 @@
-const prompt = require("prompt-sync")({ sigint: true });
+const readline = require("readline");
 
-function startGame() {
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+function ask(question) {
+    return new Promise((resolve) => {
+        rl.question(question, (answer) => {
+            resolve(answer);
+        });
+    });
+}
+
+async function startGame() {
     console.log("Bienvenido al juego definitivo de adivinar el número.");
 
-    let difficulty = prompt(
+    let difficulty = await ask(
         "Elige dificultad:\n1 - Fácil (1-10, 5 intentos)\n2 - Medio (1-50, 7 intentos)\n3 - Difícil (1-100, 10 intentos)\n"
     );
 
@@ -38,9 +51,8 @@ function startGame() {
     console.log(`Tienes ${maxAttempts} intentos. Escribe 0 para rendirte.`);
 
     while (currentAttempts < maxAttempts) {
-        let userGuess = parseInt(
-            prompt(`Intento ${currentAttempts + 1} de ${maxAttempts}. Ingresa tu número: `)
-        );
+        let input = await ask(`Intento ${currentAttempts + 1} de ${maxAttempts}. Ingresa tu número: `);
+        let userGuess = parseInt(input);
 
         if (isNaN(userGuess)) {
             console.log("Debes ingresar un número válido.");
@@ -86,12 +98,13 @@ function startGame() {
         console.log(`Has perdido. El número era ${secretNumber}.`);
     }
 
-    let playAgain = prompt("¿Quieres jugar nuevamente? (s/n): ");
+    let playAgain = await ask("¿Quieres jugar nuevamente? (s/n): ");
 
     if (playAgain && playAgain.toLowerCase() === "s") {
         startGame();
     } else {
         console.log("Gracias por jugar.");
+        rl.close();
     }
 }
 
