@@ -1,8 +1,10 @@
+const prompt = require("prompt-sync")({ sigint: true });
+
 function startGame() {
-    alert("Bienvenido al juego definitivo de adivinar el número.");
+    console.log("Bienvenido al juego definitivo de adivinar el número.");
 
     let difficulty = prompt(
-        "Elige dificultad:\n1 - Fácil (1-10, 5 intentos)\n2 - Medio (1-50, 7 intentos)\n3 - Difícil (1-100, 10 intentos)"
+        "Elige dificultad:\n1 - Fácil (1-10, 5 intentos)\n2 - Medio (1-50, 7 intentos)\n3 - Difícil (1-100, 10 intentos)\n"
     );
 
     let maxNumber;
@@ -22,7 +24,7 @@ function startGame() {
             maxAttempts = 10;
             break;
         default:
-            alert("Dificultad inválida. Se seleccionará modo Fácil por defecto.");
+            console.log("Dificultad inválida. Se seleccionará modo Fácil por defecto.");
             maxNumber = 10;
             maxAttempts = 5;
     }
@@ -32,31 +34,26 @@ function startGame() {
     let currentAttempts = 0;
     let hasGuessed = false;
 
-    alert(`Estoy pensando en un número entre 1 y ${maxNumber}.`);
-    alert(`Tienes ${maxAttempts} intentos. Escribe 0 para rendirte.`);
+    console.log(`Estoy pensando en un número entre 1 y ${maxNumber}.`);
+    console.log(`Tienes ${maxAttempts} intentos. Escribe 0 para rendirte.`);
 
     while (currentAttempts < maxAttempts) {
-        let userInput = prompt(`Intento ${currentAttempts + 1} de ${maxAttempts}. Ingresa tu número:`);
-
-        if (userInput === null) {
-            alert("Juego cancelado.");
-            return;
-        }
-
-        let userGuess = parseInt(userInput);
+        let userGuess = parseInt(
+            prompt(`Intento ${currentAttempts + 1} de ${maxAttempts}. Ingresa tu número: `)
+        );
 
         if (isNaN(userGuess)) {
-            alert("Debes ingresar un número válido.");
+            console.log("Debes ingresar un número válido.");
             continue;
         }
 
         if (userGuess === 0) {
-            alert(`Te rendiste. El número era ${secretNumber}.`);
+            console.log(`Te rendiste. El número era ${secretNumber}.`);
             break;
         }
 
         if (userGuess < 1 || userGuess > maxNumber) {
-            alert(`El número debe estar entre 1 y ${maxNumber}.`);
+            console.log(`El número debe estar entre 1 y ${maxNumber}.`);
             continue;
         }
 
@@ -66,35 +63,35 @@ function startGame() {
 
         if (difference === 0) {
             let score = (maxAttempts - currentAttempts + 1) * 10;
-            alert(`Correcto. Adivinaste el número en ${currentAttempts} intentos.`);
-            alert(`Tu puntaje es: ${score} puntos.`);
+            console.log(`Correcto. Adivinaste el número en ${currentAttempts} intentos.`);
+            console.log(`Tu puntaje es: ${score} puntos.`);
             hasGuessed = true;
             break;
         } else if (difference <= Math.floor(maxNumber * 0.05)) {
-            alert("Muy caliente.");
+            console.log("Muy caliente.");
         } else if (difference <= Math.floor(maxNumber * 0.15)) {
-            alert("Caliente.");
+            console.log("Caliente.");
         } else {
-            alert("Frío.");
+            console.log("Frío.");
         }
 
         if (userGuess < secretNumber) {
-            alert("El número es mayor.");
+            console.log("El número es mayor.");
         } else {
-            alert("El número es menor.");
+            console.log("El número es menor.");
         }
     }
 
     if (!hasGuessed && currentAttempts >= maxAttempts) {
-        alert(`Has perdido. El número era ${secretNumber}.`);
+        console.log(`Has perdido. El número era ${secretNumber}.`);
     }
 
-    let playAgain = prompt("¿Quieres jugar nuevamente? (s/n)");
+    let playAgain = prompt("¿Quieres jugar nuevamente? (s/n): ");
 
     if (playAgain && playAgain.toLowerCase() === "s") {
         startGame();
     } else {
-        alert("Gracias por jugar.");
+        console.log("Gracias por jugar.");
     }
 }
 
