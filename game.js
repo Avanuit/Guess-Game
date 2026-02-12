@@ -1,54 +1,101 @@
-const RandomNumber = Math.floor(Math.random() * 10) + 1;
+function startGame() {
+    alert("Bienvenido al juego definitivo de adivinar el número.");
 
-let Attempt;
-let AttemptNumber = 0;
-const maxAttempts = 5;
+    let difficulty = prompt(
+        "Elige dificultad:\n1 - Fácil (1-10, 5 intentos)\n2 - Medio (1-50, 7 intentos)\n3 - Difícil (1-100, 10 intentos)"
+    );
 
-alert("Bienvenido al juego de adivinar el número.");
-alert("Estoy pensando en un número entre 1 y 10.");
-alert(`Tienes un máximo de ${maxAttempts} intentos. Escribe 0 si deseas rendirte.`);
+    let maxNumber;
+    let maxAttempts;
 
-do {
-    Attempt = parseInt(prompt("Ingresa tu número (1-10):"));
-
-    if (isNaN(Attempt)) {
-        alert("Por favor ingresa un número válido.");
-        continue;
+    switch (difficulty) {
+        case "1":
+            maxNumber = 10;
+            maxAttempts = 5;
+            break;
+        case "2":
+            maxNumber = 50;
+            maxAttempts = 7;
+            break;
+        case "3":
+            maxNumber = 100;
+            maxAttempts = 10;
+            break;
+        default:
+            alert("Dificultad inválida. Se seleccionará modo Fácil por defecto.");
+            maxNumber = 10;
+            maxAttempts = 5;
     }
 
-    if (Attempt === 0) {
-        alert(`Te rendiste. El número era ${RandomNumber}.`);
-        break;
+    const secretNumber = Math.floor(Math.random() * maxNumber) + 1;
+
+    let currentAttempts = 0;
+    let hasGuessed = false;
+
+    alert(`Estoy pensando en un número entre 1 y ${maxNumber}.`);
+    alert(`Tienes ${maxAttempts} intentos. Escribe 0 para rendirte.`);
+
+    while (currentAttempts < maxAttempts) {
+        let userInput = prompt(`Intento ${currentAttempts + 1} de ${maxAttempts}. Ingresa tu número:`);
+
+        if (userInput === null) {
+            alert("Juego cancelado.");
+            return;
+        }
+
+        let userGuess = parseInt(userInput);
+
+        if (isNaN(userGuess)) {
+            alert("Debes ingresar un número válido.");
+            continue;
+        }
+
+        if (userGuess === 0) {
+            alert(`Te rendiste. El número era ${secretNumber}.`);
+            break;
+        }
+
+        if (userGuess < 1 || userGuess > maxNumber) {
+            alert(`El número debe estar entre 1 y ${maxNumber}.`);
+            continue;
+        }
+
+        currentAttempts++;
+
+        let difference = Math.abs(secretNumber - userGuess);
+
+        if (difference === 0) {
+            let score = (maxAttempts - currentAttempts + 1) * 10;
+            alert(`Correcto. Adivinaste el número en ${currentAttempts} intentos.`);
+            alert(`Tu puntaje es: ${score} puntos.`);
+            hasGuessed = true;
+            break;
+        } else if (difference <= Math.floor(maxNumber * 0.05)) {
+            alert("Muy caliente.");
+        } else if (difference <= Math.floor(maxNumber * 0.15)) {
+            alert("Caliente.");
+        } else {
+            alert("Frío.");
+        }
+
+        if (userGuess < secretNumber) {
+            alert("El número es mayor.");
+        } else {
+            alert("El número es menor.");
+        }
     }
 
-    if (Attempt < 1 || Attempt > 10) {
-        alert("El número debe estar entre 1 y 10.");
-        continue;
+    if (!hasGuessed && currentAttempts >= maxAttempts) {
+        alert(`Has perdido. El número era ${secretNumber}.`);
     }
 
-    AttemptNumber++;
+    let playAgain = prompt("¿Quieres jugar nuevamente? (s/n)");
 
-    let calc = Math.abs(RandomNumber - Attempt);
-
-    if (calc === 0) {
-        alert(`Correcto. Adivinaste el número en ${AttemptNumber} intentos.`);
-        break;
-    } else if (calc === 1) {
-        alert("Muy caliente.");
-    } else if (calc <= 3) {
-        alert("Caliente.");
+    if (playAgain && playAgain.toLowerCase() === "s") {
+        startGame();
     } else {
-        alert("Frío.");
+        alert("Gracias por jugar.");
     }
-
-    if (Attempt < RandomNumber) {
-        alert("El número es mayor.");
-    } else {
-        alert("El número es menor.");
-    }
-
-} while (AttemptNumber < maxAttempts);
-
-if (Attempt !== RandomNumber && AttemptNumber >= maxAttempts) {
-    alert(`Has alcanzado el límite de intentos. El número era ${RandomNumber}.`);
 }
+
+startGame();
