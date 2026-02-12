@@ -19,9 +19,9 @@ do {
 
     if (calc === 0) {
         alert(`¡Correcto! Adivinaste el número en ${AttemptNumber} intentos.`);
-    } else if (calc <= 5) {
+    } else if (calc === 1) {  
         alert("¡Muy caliente!");
-    } else if (calc <= 15) {
+    } else if (calc <= 3) {   
         alert("Caliente");
     } else {
         alert("Frío");
